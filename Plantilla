@@ -1,0 +1,39 @@
+# ----------------------------------------------
+# -- Template that turns on all output leds
+# ----------------------------------------------
+
+# -- Include library headers
+.include "lib/boot.h"
+.include "lib/gpio.h"
+
+# -- Constants definitions
+.eqv GPIO_IN,       0xD0000005
+.eqv GPIO_OUT,      0xD0000010
+.global _start
+
+# -- Data Section
+.data
+
+valor:  .byte 0xAA
+
+# -- Code Section
+.text
+
+# ------------------------------
+# -- Main Loop
+# ------------------------------
+
+_start:
+    # -- Initialization and GPIO setup
+    jal init
+    li s0, GPIO_IN
+    li s1, GPIO_OUT
+
+    # -- Logic to turn on LEDs
+    la t1, valor
+    lb t0, 0(t1)       # Load value from RAM
+    sb t0, 0(s1)       # Write to LEDs (Output)
+
+    # -- Infinite loop
+loop:
+    j loop
